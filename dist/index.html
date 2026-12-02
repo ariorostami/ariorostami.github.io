@@ -17,10 +17,11 @@
     <meta name="twitter:description" content="Professional experience, skills, selected projects, and resume. Based in Metro Vancouver.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script src="theme.js?v=20261016-4"></script>
-    <link rel="stylesheet" href="styles.css?v=20261123-2">
+    <link rel="stylesheet" href="styles.css?v=20261201-1">
     <script src="config.js" defer></script>
     <script src="app.js" defer></script>
     <script src="image-preview.js?v=20261123-2" defer></script>
+    <script src="swivel-gallery.js?v=20261201-1" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -126,42 +127,81 @@
 
         <section id="projects" class="section" aria-labelledby="projects-title">
           <h2 id="projects-title">Selected projects</h2>
-          <article class="project-entry" aria-labelledby="gigaboard-title">
+          <article class="project-entry" aria-labelledby="swivel-title">
             <div class="project-heading">
-              <h3 id="gigaboard-title">Gigaboard</h3>
+              <h3 id="swivel-title">Swivel</h3>
               <span class="status">In development</span>
             </div>
-            <p>Gigaboard is a custom iPhone keyboard I’m building in Swift. It brings Android-style clipboard history to iPhone: revisit recent text to insert it or copy saved images for pasting, right from the keyboard. It also includes on-device swipe typing and autocorrection, plus a flick of the spacebar to switch to one-handed mode. Clipboard history requires enabling it in Gigaboard and allowing iOS Full Access and paste access.</p>
-            <p class="secondary-copy">I’m targeting submission to Apple App Review by the end of 2026, with App Store availability hoped for in Q1 2027, subject to review.</p>
+            <p>Swivel is a Swift iOS app built around an Android-style clipboard and a highly customizable keyboard. Flick the spacebar to switch easily into one-handed mode. Customize typing and swipe behavior, each key’s color, toolbar layout, and one-handed width. Custom keyboard layouts are planned.</p>
+            <p class="secondary-copy">The app includes swipe typing, suggestions, and autocorrection. The companion app manages keyboard settings and personalization. Choose from a variety of themes, including Liquid Glass, create your own, or set a custom background image. The keyboard also has an offline emoji picker and GIF search powered by KLIPY.</p>
+            <p class="secondary-copy">Privacy comes first: your typing stays on-device, and Swivel doesn’t collect or send what you type. Clipboard history can be turned off in the app; GIF searches go to KLIPY when you choose to search. Typing accuracy, speed, emoji navigation, and onboarding are still being refined. A new text engine is in progress, with beta testing planned before an App Store release.</p>
             <p class="project-technologies">Swift · iOS app · Custom keyboard · On-device typing</p>
             <div class="project-links">
-              <a href="/gigaboard/privacy/">Privacy policy</a>
+              <a href="/swivel/privacy/">Privacy policy</a>
+              <a href="/swivel/dictionary/">English dictionary and credits</a>
             </div>
-            <div class="gigaboard-gallery" aria-label="Gigaboard screenshots">
-              <figure>
-                <a class="gigaboard-screenshot" href="assets/gigaboard-plum.png" aria-label="View full-size Gigaboard plum theme screenshot">
-                  <img src="assets/gigaboard-plum.png" width="1206" height="898" alt="Gigaboard keyboard with a plum theme and lilac accents." loading="lazy">
-                </a>
-                <figcaption>Plum theme</figcaption>
-              </figure>
-              <figure>
-                <a class="gigaboard-screenshot" href="assets/gigaboard-swipe.png" aria-label="View full-size Gigaboard swipe typing screenshot">
-                  <img src="assets/gigaboard-swipe.png" width="1206" height="1130" alt="A swipe trace across Gigaboard’s light keyboard, with Antidisestablishmentarianism in the suggestion row." loading="lazy">
-                </a>
-                <figcaption>Swipe typing</figcaption>
-              </figure>
-              <figure>
-                <a class="gigaboard-screenshot" href="assets/gigaboard-liquid-glass.png" aria-label="View full-size Gigaboard Liquid Glass theme screenshot">
-                  <img src="assets/gigaboard-liquid-glass.png" width="1206" height="921" alt="Gigaboard’s translucent Liquid Glass keys over a colorful background." loading="lazy">
-                </a>
-                <figcaption>Liquid Glass</figcaption>
-              </figure>
-              <figure>
-                <a class="gigaboard-screenshot" href="assets/gigaboard-one-handed.png" aria-label="View full-size Gigaboard one-handed mode screenshot">
-                  <img src="assets/gigaboard-one-handed.png" width="1206" height="2622" alt="Gigaboard in one-handed mode, with a swipe trace across the keyboard in Notes." loading="lazy">
-                </a>
-                <figcaption>One-handed mode</figcaption>
-              </figure>
+            <div class="swivel-gallery" aria-label="Swivel keyboard gallery">
+              <div class="swivel-gallery-heading">
+                <div>
+                  <h4>Swivel in use</h4>
+                  <p>Swipe through live keyboard captures and a branded swipe illustration. Select an image to see it in full.</p>
+                </div>
+                <div class="swivel-gallery-controls" hidden>
+                  <button class="swivel-gallery-prev" type="button" aria-label="Previous Swivel image">‹</button>
+                  <span class="swivel-gallery-count" aria-live="polite">1 of 8</span>
+                  <button class="swivel-gallery-next" type="button" aria-label="Next Swivel image">›</button>
+                </div>
+              </div>
+              <div class="swivel-gallery-track" tabindex="0" aria-label="Swivel screenshots. Scroll or use the arrow keys to see more.">
+                <figure class="swivel-slide" id="swivel-shot-1">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-number-row.png" aria-label="View full-size System theme keyboard with number row">
+                    <img src="assets/swivel-system-number-row.png" width="1320" height="2868" alt="Swivel System theme keyboard with a number row while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>System theme</strong><span>Number row · Safari</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-2">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-one-handed.png" aria-label="View full-size System theme keyboard in one-handed mode">
+                    <img src="assets/swivel-system-one-handed.png" width="1320" height="2868" alt="Swivel System theme shifted to the right for one-handed typing while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>One-handed mode</strong><span>System theme · number row</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-3">
+                  <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-predictions.png" aria-label="View full-size predictive text keyboard crop">
+                    <img src="assets/swivel-predictions.png" width="1320" height="1200" alt="Close view of Swivel suggesting Beautiful and Beauty while typing Beaut in Messages." loading="lazy">
+                  </a>
+                  <figcaption><strong>Predictive text</strong><span>Keyboard close-up · Messages</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-4">
+                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-swipe-promo.png" aria-label="View full-size Swivel swipe typing illustration">
+                    <img src="assets/swivel-swipe-promo.png" width="1320" height="2868" alt="Branded Swivel illustration showing a swipe trail over the keyboard and the words Swipe to write." loading="lazy">
+                  </a>
+                  <figcaption><strong>Swipe to write</strong><span>Branded illustration</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-5">
+                  <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-synthwave.png" aria-label="View full-size Synthwave keyboard crop">
+                    <img src="assets/swivel-synthwave.png" width="1320" height="1200" alt="Close view of the cyan and magenta Synthwave keyboard with word suggestions while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>Synthwave</strong><span>Keyboard close-up · Safari</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-6">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-pastel-one-handed.png" aria-label="View full-size Pastel Pop keyboard in one-handed mode">
+                    <img src="assets/swivel-pastel-one-handed.png" width="1320" height="2868" alt="Pastel Pop Swivel keyboard shifted to the right for one-handed typing in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>Pastel Pop</strong><span>One-handed mode · Safari</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-7">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint.png" aria-label="View full-size Blueprint theme keyboard">
+                    <img src="assets/swivel-blueprint.png" width="1320" height="2868" alt="Blue Blueprint theme Swivel keyboard with word suggestions while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>Blueprint</strong><span>Predictive text · Safari</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-8">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint-symbols.png" aria-label="View full-size Blueprint symbol keyboard">
+                    <img src="assets/swivel-blueprint-symbols.png" width="1320" height="2868" alt="Blue Blueprint Swivel keyboard showing its number and symbol layer in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>More than letters</strong><span>Symbols · Blueprint theme</span></figcaption>
+                </figure>
+              </div>
             </div>
           </article>
           <article class="project-entry" aria-labelledby="moneycomb-title">
@@ -220,7 +260,7 @@
       <footer class="site-footer">
         <p>Ario Rostami · Metro Vancouver</p>
         <div class="footer-links">
-          <a href="/gigaboard/privacy/">Gigaboard privacy</a>
+          <a href="/swivel/privacy/">Swivel privacy</a>
           <a href="#top">Back to top</a>
         </div>
       </footer>

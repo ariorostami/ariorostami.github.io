@@ -1,0 +1,43 @@
+Gigaboard offline context model and natural-language evaluation excerpts
+
+Source: Taskmaster-1 (2019), Google LLC.
+Creators: Bill Byrne, Karthik Krishnamoorthi, Chinnadhurai Sankar,
+Arvind Neelakantan, Amit Dubey, Kyu-Young Kim and Andy Cedilnik from Google LLC.
+https://github.com/google-research-datasets/Taskmaster/tree/d92cb6af3005f1dc09c39e75e7daf4a04905e00b/TM-1-2019
+Data copyright: the above creators from Google LLC.
+Licence: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode.txt
+Provided as-is without warranties; no endorsement is implied.
+
+Changes by Gigaboard: normalize ASCII English words and apostrophes; split by
+whole conversation into training/development/held-out partitions; count and
+prune five-grams; pack the resulting counts into EnglishFiveGram.bin. Raw
+conversations are not bundled in the app. The test excerpts and statistical
+asset are distributed under CC BY 4.0. Model training also includes Gigaboard's
+separately authored CC0 seed sentences. Neither contains user typing data.
+Reproduction, source checksums, deterministic split and format are recorded in
+Tools/build_language_model.py and Docs/Benchmarks/LanguageModelManifest.json.
+Taskmaster covers six task-oriented conversational domains, not all messaging.
+
+Additional adaptation: EnglishWordFormContext.json contains aggregated lexical
+class/inflection continuation counts for one- and two-word contexts, backed off
+to class frequencies. Tools/build_word_form_model.py uses the same pinned inputs
+and whole-conversation split; this asset uses training conversations only, without
+authored example phrases. WordForms-development.json and WordForms-heldout.json
+contain bounded evaluation excerpts from excluded conversations. This statistical
+asset and these test excerpts are distributed under CC BY 4.0, with the above
+attribution, licence and disclaimers. SCOWL lexical masks are separately licensed
+under the permissive source notices in SCOWL-Copyright.txt. No user typing is used.
+
+Additional adaptation: missing auxiliary-contraction ranking estimates in
+EnglishSwipeLexicon.txt use head-relative counts from Taskmaster training
+conversations only. Excluded development/held-out conversations do not train
+these estimates. The separate CC BY-SA 4.0 dictionary adaptation combines these
+rates with FrequencyWords counts; see DictionaryAttribution.txt,
+Tools/generate_swipe_lexicon.py and Docs/Benchmarks/Contraction-Priors.json.
+
+Commercial distribution must preserve attribution, the licence reference,
+modification notices and disclaimer, and must not impose restrictions on the
+licensed data. Existing FrequencyWords CC BY-SA and SCOWL licences apply to
+their separate assets and are reproduced in the dictionary notices.
