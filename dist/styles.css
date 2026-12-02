@@ -141,7 +141,7 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .swivel-screenshot img { display: block; width: 100%; height: 100%; }
 .swivel-screenshot-full img { object-fit: cover; object-position: center bottom; }
 .swivel-screenshot-crop img { object-fit: contain; }
-.swivel-screenshot-promo img { object-fit: contain; }
+.swivel-screenshot-promo img { object-fit: cover; object-position: center 20%; }
 .swivel-slide figcaption { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
 .swivel-slide figcaption strong { color: var(--text); font-weight: 600; }
 .swivel-slide figcaption span { color: var(--muted); }
