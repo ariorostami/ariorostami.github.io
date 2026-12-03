@@ -127,3 +127,6 @@ The data are disaggregated from each of their respective split shapefiles (e.g. 
 ## Additional Notes
 
 Please direct questions related to processing this dataset to info@redistrictingdatahub.org
+
+Gerrymander display optimization, December 3, 2026:
+Geometry uses 25-meter Douglas-Peucker shared-topology simplification. Every geographic ID, property, vote/population total and adjacency edge is preserved. Maximum measured displacement is about 25.35 meters. Virginia's pre-existing ring self-intersection at 51191007021 was repaired with make_valid, matching the baseline's existing semantics. This is a display approximation, not a change to the legal boundaries or source attribution above. Reproduction and checks: scripts/prepare-geometry-optimization.py and release/nc-va-geometry-optimization.json.

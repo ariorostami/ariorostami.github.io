@@ -54,3 +54,10 @@ License Info
 	VEST: https://election.lab.ufl.edu/precinct-data/ (https://dataverse.harvard.edu/dataverse/electionscience) (https://creativecommons.org/licenses/by/4.0/)
 	CSDB: https://statewidedatabase.org/ 
 	Josh Metcalf and VoteHub: https://votehub.com/about/ 
+
+
+Gerrymander California refinement, 2026-12-03:
+Drawing geometry: US Census 2020 blocks grouped by original block group and CD119 block-equivalency keys. Population: exact PL2020 block POP100. Original DRA/VoteHub parent votes retained; split-parent votes use population-weighted integer largest remainder estimates, not observed child-level returns. Parent 061119901000 has 6 D and 5 R votes with unknown child allocation; these remain a separate ledger. Display simplification preserves the exact source shared-edge graph. Original parent data licenses and attribution above remain applicable. Census sources:
+https://www2.census.gov/programs-surveys/decennial/rdo/mapping-files/2025/119-congressional-district-befs/cd119.zip
+https://www2.census.gov/geo/tiger/TIGER2020PL/STATE/06_CALIFORNIA/06/tl_2020_06_tabblock20.zip
+https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/California/ca2020.pl.zip
