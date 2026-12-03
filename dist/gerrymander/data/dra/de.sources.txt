@@ -1,0 +1,25 @@
+Delaware replacement: de-direct-2024-popweight-v1
+The dra/de filenames are retained for URL compatibility, not source attribution.
+
+Drawing units and population: direct U.S. Census Bureau 2020 PL 94-171 VTD and block inputs.
+https://www2.census.gov/geo/tiger/TIGER2020PL/STATE/10_DELAWARE/
+https://www2.census.gov/programs-surveys/decennial/2020/data/01-Redistricting_File--PL_94-171/Delaware/
+Federal Census material is reproducible; cite the Census Bureau. Statistical boundaries are not legal determinations.
+
+2024 presidential votes: Delaware Department of Elections official precinct returns and MIT Election Data and Science Lab tables.
+https://elections.delaware.gov/reports/GE2024.html
+https://elections.delaware.gov/reports/GE2024.csv
+https://doi.org/10.7910/DVN/XDJYKC
+https://github.com/MEDSL/2024-elections-official
+MEDSL publisher metadata identifies CC0. Retain provenance; review underlying state sources independently.
+
+2023 election-district geometry: Delaware FirstMap / Department of Elections.
+https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_Political_Boundaries/FeatureServer/0
+https://enterprise.firstmap.delaware.gov/arcgis/rest/services/Boundaries/DE_Political_Boundaries/FeatureServer/0/metadata
+https://elections.delaware.gov/maps/ed/index.html
+https://elections.delaware.gov/voter/registrationtotals/reports/pdfs/agprpt_2024.pdf
+FirstMap supplies data as-is without warranties; use, modification and distribution are at the user's risk. The complete pinned source metadata and its use limitations are recorded in the reconciliation evidence. Public redistribution permission and an immutable election-day geometry vintage remain unresolved. The Public Domain label on the FirstMap Endpoints catalog licenses that endpoint list, not necessarily these boundaries.
+
+Method: 2020 populated blocks join spatially to official precinct geometry; precinct votes are allocated to 2020 VTDs by block population with integer conservation. These are estimates, not observed 2024 block votes. Administrative-only votes remain in a non-spatial ledger. A whole-state Delaware district counts that ledger only when all units are assigned. No votes are placed on invented polygons.
+Exact source checksums, zero-return evidence, reconciliation and model limitations: release/delaware-pilot.json, release/delaware-reconciliation.json, release/delaware-crosswalk-model.json and release/delaware-candidate.json in the source repository.
+This technical replacement is not public-use clearance. The nationwide publication review remains pending.

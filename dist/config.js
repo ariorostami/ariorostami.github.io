@@ -5,7 +5,7 @@ window.PORTFOLIO_CONFIG = {
     demoUrl: '',
   },
   gerrymander: {
-    demoUrl: '',
+    demoUrl: 'https://ariorostami.com/gerrymander/',
     repositoryUrl: '',
   },
   reddit: {
