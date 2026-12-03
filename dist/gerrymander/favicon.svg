@@ -1,7 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Gerrymander.io folded district map">
-  <path fill="#19394a" d="M2 11 15 4l14 6L46 4v36l-17 6-14-6-13 6z"/>
-  <path fill="#137bb5" d="m5 13 10-5 14 6 14-6v30l-14 4-14-6-10 5z"/>
-  <path fill="#0e6eaa" d="m15 8 14 6v28l-14-6z"/>
-  <path fill="#c8333a" d="m5 16 10-5v13l7 1v7l7 2v8l-14-6-10 5z"/>
-  <path fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.8" d="M15 11v13l7 1v7l7 2v8"/>
+  <defs>
+    <clipPath id="map"><path d="M5 11l10-4 15 5 13-5v28l-13 5-15-5-10 4z"/></clipPath>
+  </defs>
+  <path fill="#19394a" d="M2 9l13-5 15 5 16-5v33l-16 6-15-5-13 5z"/>
+  <g clip-path="url(#map)">
+    <path fill="#087fb5" d="M5 7h38v33H5z"/>
+    <path fill="#0e6eaa" d="m15 7 15 5v28l-15-5z"/>
+    <path fill="#c8333a" d="m5 12 10-4v11l8 1v9l9 1v10H5z"/>
+    <path fill="#b52c32" d="M15 19l8 1v9l7 1v10l-15-5z"/>
+    <path fill="none" stroke="#fff" stroke-linejoin="round" stroke-width="2.5" d="m5 12 10-4v11l8 1v9l9 1v8.5l11-4.2"/>
+  </g>
 </svg>
