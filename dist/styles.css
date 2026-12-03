@@ -126,7 +126,7 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .project-figure figcaption > span { display: block; }
 .full-size-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.875rem; }
 .swivel-gallery { margin: 1.25rem 0 0.5rem; }
-.swivel-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.swivel-gallery-heading { display: flex; align-items: end; justify-content: flex-end; gap: 1rem; margin-bottom: 0.75rem; }
 .swivel-gallery-heading h4 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
 .swivel-gallery-heading p { margin: 0.125rem 0 0; color: var(--muted); font-size: 0.8125rem; }
 .swivel-gallery-controls { display: flex; align-items: center; flex: none; gap: 0.5rem; }
@@ -226,7 +226,7 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 }
 
 .gerrymander-gallery { margin: 1.25rem 0 0.5rem; }
-.gerrymander-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.gerrymander-gallery-heading { display: flex; align-items: end; justify-content: flex-end; gap: 1rem; margin-bottom: 0.75rem; }
 .gerrymander-gallery-heading h4 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
 .gerrymander-gallery-heading p { margin: 0.125rem 0 0; color: var(--muted); font-size: 0.8125rem; }
 .gerrymander-gallery-controls { display: flex; align-items: center; flex: none; gap: 0.5rem; }
@@ -249,7 +249,7 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 }
 
 .grandstrategy-gallery { margin: 1.25rem 0 0.5rem; }
-.grandstrategy-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.grandstrategy-gallery-heading { display: flex; align-items: end; justify-content: flex-end; gap: 1rem; margin-bottom: 0.75rem; }
 .grandstrategy-gallery-heading h4 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
 .grandstrategy-gallery-heading p { margin: 0.125rem 0 0; color: var(--muted); font-size: 0.8125rem; }
 .grandstrategy-gallery-controls { display: flex; align-items: center; flex: none; gap: 0.5rem; }
