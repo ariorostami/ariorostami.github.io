@@ -17,11 +17,12 @@
     <meta name="twitter:description" content="Professional experience, skills, selected projects, and resume. Based in Metro Vancouver.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script src="theme.js?v=20261016-4"></script>
-    <link rel="stylesheet" href="styles.css?v=20261201-2">
+    <link rel="stylesheet" href="styles.css?v=20261202-1">
     <script src="config.js" defer></script>
     <script src="app.js" defer></script>
     <script src="image-preview.js?v=20261123-2" defer></script>
     <script src="swivel-gallery.js?v=20261201-1" defer></script>
+    <script src="gerrymander-gallery.js?v=20261202-1" defer></script>
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -249,11 +250,48 @@
           <article class="project-entry" aria-labelledby="gerrymander-title">
             <div class="project-heading">
               <h3 id="gerrymander-title">Gerrymander.io</h3>
-              <span class="project-note">Prototype · May 2026</span>
+              <span class="status">In development</span>
             </div>
-            <p>A browser redistricting editor for painting state voting precincts into districts, with stroke-level undo, district locking, and JSON save/load.</p>
+            <p>An interactive redistricting sandbox for all 50 U.S. states. Redraw congressional districts and see how boundaries change population balance and modeled partisan outcomes using 2020 Census population and 2024 presidential votes.</p>
+            <p class="secondary-copy">Compare all 435 seats in a national overview, inspect voting units, and track live district statistics and connectivity. Includes undo, district locking, local autosave, and JSON import/export.</p>
             <p class="project-technologies">React · TypeScript · Vite · MapLibre GL</p>
             <div id="gerrymander-links" class="project-links" hidden></div>
+            <div class="gerrymander-gallery" role="region" aria-roledescription="carousel" aria-label="Gerrymander app screenshots">
+              <div class="gerrymander-gallery-heading">
+                <div><h4>Gerrymander in use</h4><p>Captured from the working app. Select an image to see it in full.</p></div>
+                <div class="gerrymander-gallery-controls" hidden>
+                  <button class="gerrymander-gallery-prev" type="button" aria-label="Previous Gerrymander image">‹</button>
+                  <span class="gerrymander-gallery-count" aria-live="polite">1 of 4</span>
+                  <button class="gerrymander-gallery-next" type="button" aria-label="Next Gerrymander image">›</button>
+                </div>
+              </div>
+              <div class="gerrymander-gallery-track" tabindex="0" aria-label="Gerrymander screenshots. Scroll or use the arrow keys to see more.">
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-national-overview.webp" aria-label="View full-size national overview screenshot">
+                    <img src="assets/gerrymander-national-overview.webp" width="3200" height="2000" alt="Gerrymander national overview showing congressional districts across the United States and modeled Democratic and Republican seat totals." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>The national picture</strong><span>All 435 seats, modeled vote shares, and plan checks in one view.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-district-editor.webp" aria-label="View full-size district editor screenshot">
+                    <img src="assets/gerrymander-district-editor.webp" width="3200" height="2000" alt="Gerrymander district editor showing North Carolina’s 14 color-coded congressional districts alongside drawing and population controls." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Draw district by district</strong><span>North Carolina’s reference map, drawing tools, and population checks.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-election-results.webp" aria-label="View full-size election results screenshot">
+                    <img src="assets/gerrymander-election-results.webp" width="3200" height="2000" alt="North Carolina voting units colored by 2024 presidential election results in the Gerrymander editor." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>See the vote geography</strong><span>Switch to the 2024 presidential vote layer to explore local patterns.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-plan-editing.webp" aria-label="View full-size custom plan screenshot">
+                    <img src="assets/gerrymander-plan-editing.webp" width="3200" height="2000" alt="A custom Wisconsin district plan in Gerrymander with an inspected voting unit, population data, and vote totals." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Build and inspect a custom plan</strong><span>A live Wisconsin edit with voting-unit population and vote details.</span></figcaption>
+                </figure>
+              </div>
+            </div>
           </article>
         </section>
 

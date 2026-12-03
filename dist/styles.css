@@ -224,3 +224,26 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
   .swivel-screenshot { height: 355px; }
   .site-footer { align-items: flex-start; }
 }
+
+.gerrymander-gallery { margin: 1.25rem 0 0.5rem; }
+.gerrymander-gallery-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.gerrymander-gallery-heading h4 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.gerrymander-gallery-heading p { margin: 0.125rem 0 0; color: var(--muted); font-size: 0.8125rem; }
+.gerrymander-gallery-controls { display: flex; align-items: center; flex: none; gap: 0.5rem; }
+.gerrymander-gallery-controls button { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; color: var(--text); background: var(--surface); font: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.gerrymander-gallery-controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.gerrymander-gallery-controls button:disabled { opacity: 0.4; cursor: default; }
+.gerrymander-gallery-count { min-width: 3.5rem; color: var(--muted); font-size: 0.75rem; text-align: center; font-variant-numeric: tabular-nums; }
+.gerrymander-gallery-track { display: flex; gap: 0.875rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; padding: 0.25rem 0.25rem 0.75rem; scrollbar-color: var(--muted) transparent; }
+.gerrymander-gallery-track::after { content: ""; flex: 0 0 max(0px, calc(100% - min(92%, 760px) - 0.875rem)); }
+.gerrymander-slide { flex: 0 0 min(92%, 760px); min-width: 0; scroll-snap-align: start; }
+.gerrymander-screenshot { display: block; aspect-ratio: 8 / 5; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #fff; }
+.gerrymander-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.gerrymander-slide figcaption { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
+.gerrymander-slide figcaption strong { color: var(--text); font-weight: 600; }
+.gerrymander-slide figcaption span { color: var(--muted); }
+
+@media (max-width: 600px) {
+  .gerrymander-gallery-heading { align-items: flex-start; flex-wrap: wrap; }
+  .gerrymander-gallery-controls { margin-left: auto; }
+}
