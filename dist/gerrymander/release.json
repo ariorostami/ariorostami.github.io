@@ -2,21 +2,21 @@
   "version": 1,
   "base": "/gerrymander/",
   "files": {
-    "assets/Community-BRxI3AnW.js": {
-      "bytes": 15639,
-      "sha256": "031ee43b3f2a9092770d29fcdc47c79865581b98c681bee1fc77da0e03d1c61b"
+    "assets/Community-Cg7fZSUq.js": {
+      "bytes": 15831,
+      "sha256": "0dbe4ef272bedc3f8571053805a4c3a1ea54fe2fd4f8a347a89ff3db66dfaf23"
     },
-    "assets/NationalMap-BR7X0ESe.js": {
+    "assets/NationalMap-pSYoYGtW.js": {
       "bytes": 61354,
-      "sha256": "49f50c56cdc567d009f72438c06c8516d8955a8c3f13e6a5a18e8961617d90e3"
+      "sha256": "6a64563aaf37bd355446a24d31c6e405dac9ae1703a3054e04e7cf7be3ee0724"
     },
-    "assets/PlanAdvisories-DWPEVJmY.js": {
+    "assets/PlanAdvisories-DgqDZS5w.js": {
       "bytes": 9718,
-      "sha256": "fcfc00353db4d1f736eec392323463221debfd96225a4fe9d4e6b03f13f6ccbd"
+      "sha256": "171ee6180428c4f78c0027995fe580f5d1fb1a760257051932f036f192509f3a"
     },
-    "assets/PresidentialSandbox-BMPk8ooZ.js": {
+    "assets/PresidentialSandbox-B_0KP9dP.js": {
       "bytes": 11425,
-      "sha256": "1b95eeb22cc9827594eaedd412afafbf9f837f9afec8d8d021028fb1161be4c9"
+      "sha256": "0617b0abf60df8920ee8450b346afda7cfefbcdb43c4b3308bad319f5312bcf1"
     },
     "assets/basemap-COJw6FuV.geojson": {
       "bytes": 1994015,
@@ -26,9 +26,9 @@
       "bytes": 92316,
       "sha256": "8c0bf5aadfd84afdfef4b2a4fa6d71eb6fabcafc26f34755620b3fbc34558e96"
     },
-    "assets/index-DSPo_Cc5.js": {
-      "bytes": 2067205,
-      "sha256": "45082d200938a5dd15b73c0e0f227fb73b1d6cebed8659c4a78cdb85f37e70a2"
+    "assets/index-DMw4CgOi.js": {
+      "bytes": 2067253,
+      "sha256": "07a466108f0dd49f833ddaafd95a38bf7fad3f3aa50db133d854a9a5a0c4119e"
     },
     "assets/national-districts-BscFm0mV.json": {
       "bytes": 2323271,
@@ -680,7 +680,7 @@
     },
     "index.html": {
       "bytes": 840,
-      "sha256": "0ac1e19f5990742859469e6044f32292656282646f98b8874671b351c0789775"
+      "sha256": "579519c219c9af3c0828fc6db8247e85ef513cca506d69b9c1cf85d8f361e119"
     },
     "scoring/bb85fd8fd190bb6be39ae771ea06ddd4afe8b7cd53fb306f0473e7d75af14dd1/AK.json": {
       "bytes": 88216,
