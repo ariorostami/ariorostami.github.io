@@ -182,10 +182,10 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
   border-radius: 6px;
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
 }
-.image-preview-close { position: absolute; top: 0.75rem; right: 0.75rem; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
+.image-preview-close { display: grid; margin: 0 0 0.5rem auto; place-items: center; width: 40px; height: 40px; padding: 0; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 50%; cursor: pointer; }
 .image-preview-close:hover { color: var(--accent); }
 .image-preview-full { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; line-height: 0; }
-.image-preview-full img { width: auto; height: auto; max-width: calc(100vw - 1.75rem); max-height: calc(100dvh - 1.75rem); object-fit: contain; }
+.image-preview-full img { width: auto; height: auto; max-width: calc(100vw - 1.75rem); max-height: calc(100dvh - 1.75rem - 40px - 0.5rem); object-fit: contain; }
 .image-preview[open] { animation: preview-appear 120ms ease-out; }
 @keyframes preview-appear { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .image-preview[open] { animation: none; } }
