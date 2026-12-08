@@ -135,11 +135,12 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .swivel-gallery-controls button:disabled { opacity: 0.4; cursor: default; }
 .swivel-gallery-track { display: flex; gap: 0.875rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; padding: 0.25rem 0.25rem 0.75rem; scrollbar-color: var(--muted) transparent; }
 .swivel-gallery-track::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--swivel-frame-h) * 0.4603 - 0.875rem)); }
-.swivel-slide { flex: 0 0 auto; min-width: 0; max-width: 100%; scroll-snap-align: start; }
-.swivel-screenshot { display: block; height: var(--swivel-frame-h); aspect-ratio: 1320 / 2868; max-width: 100%; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #17151c; }
+.swivel-slide { flex: 0 0 auto; width: calc(var(--swivel-frame-h) * 0.4603); min-width: 0; max-width: 100%; scroll-snap-align: start; }
+.swivel-slide-wide { width: calc(var(--swivel-frame-h) * 1.1); }
+.swivel-screenshot { display: block; height: var(--swivel-frame-h); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #17151c; }
 .swivel-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.swivel-screenshot-crop { width: min(100%, calc(var(--swivel-frame-h) * 1.1)); height: auto; aspect-ratio: 1320 / 1200; }
-.swivel-slide figcaption { width: 0; min-width: 100%; display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
+.swivel-screenshot-crop { height: auto; aspect-ratio: 1320 / 1200; }
+.swivel-slide figcaption { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
 .swivel-slide figcaption strong { color: var(--text); font-weight: 600; }
 .swivel-slide figcaption span { color: var(--muted); }
 
@@ -304,4 +305,16 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 }
 @media (max-width: 600px) {
   .gerrymander-gallery-controls button, .grandstrategy-gallery-controls button { width: 36px; height: 36px; }
+}
+
+/* Phones: let the next card peek in so it's clear the carousel scrolls. */
+@media (max-width: 599px) {
+  .swivel-gallery-track, .gerrymander-gallery-track, .grandstrategy-gallery-track { gap: 0.625rem; }
+  .gerrymander-slide, .grandstrategy-slide { flex-basis: 84%; }
+  .gerrymander-gallery-track::after, .grandstrategy-gallery-track::after { flex-basis: calc(16% - 0.625rem); }
+  .swivel-gallery-track::after { flex-basis: max(0px, calc(100% - var(--swivel-frame-h) * 0.4603 - 0.625rem)); }
+}
+/* Touch screens swipe through carousels, so the arrow buttons are not needed. */
+@media (hover: none) and (pointer: coarse) {
+  .swivel-gallery-controls, .gerrymander-gallery-controls, .grandstrategy-gallery-controls { display: none !important; }
 }
