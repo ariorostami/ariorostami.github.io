@@ -136,13 +136,14 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .swivel-gallery-track { display: flex; gap: 0.875rem; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 0.25rem; padding: 0.25rem 0.25rem 0.75rem; scrollbar-color: var(--muted) transparent; }
 .swivel-gallery-track::after { content: ""; flex: 0 0 max(0px, calc(100% - var(--swivel-frame-h) * 0.4603 - 0.875rem)); }
 .swivel-slide { flex: 0 0 auto; width: calc(var(--swivel-frame-h) * 0.4603); min-width: 0; max-width: 100%; scroll-snap-align: start; }
-.swivel-slide-wide { width: calc(var(--swivel-frame-h) * 1.1); }
+.swivel-slide-stack { display: flex; flex-direction: column; gap: 0.875rem; }
+.swivel-stack-item { margin: 0; }
 .swivel-screenshot { display: block; height: var(--swivel-frame-h); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: #17151c; }
 .swivel-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.swivel-screenshot-crop { height: auto; aspect-ratio: 1320 / 1200; }
-.swivel-slide figcaption { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
-.swivel-slide figcaption strong { color: var(--text); font-weight: 600; }
-.swivel-slide figcaption span { color: var(--muted); }
+.swivel-screenshot-crop { width: 100%; height: auto; aspect-ratio: 1320 / 1200; }
+.swivel-slide figcaption, .swivel-stack-item figcaption { display: flex; flex-direction: column; gap: 0.125rem; margin-top: 0.5rem; font-size: 0.75rem; }
+.swivel-slide figcaption strong, .swivel-stack-item figcaption strong { color: var(--text); font-weight: 600; }
+.swivel-slide figcaption span, .swivel-stack-item figcaption span { color: var(--muted); }
 
 .education-entry > div:first-child p { margin-top: 0.25rem; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
@@ -161,6 +162,9 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .image-preview {
   --nav: 0px;
   --caption-h: 3rem;
+  /* Space the panel takes around the image, across and down. */
+  --chrome-x: calc(0.75rem + 1rem + 2px);
+  --chrome-y: calc(0.75rem + 1rem + 2px + 32px + 0.375rem + 0.625rem);
   width: fit-content;
   max-width: calc(100vw - 0.75rem);
   max-height: calc(100dvh - 0.75rem);
@@ -185,15 +189,21 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 }
 .image-preview-close { display: grid; margin: 0 0 0.375rem auto; place-items: center; width: 32px; height: 32px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 120ms, background-color 120ms; }
 .image-preview-stage { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
+.image-preview-viewport { flex: none; line-height: 0; cursor: zoom-in; touch-action: pan-y; }
 .image-preview-image {
   display: block;
   width: auto;
   height: auto;
-  max-width: calc(100vw - 0.75rem - 1rem - 2px - var(--nav));
-  max-height: calc(100dvh - 0.75rem - 1rem - 2px - 32px - 0.375rem - 0.625rem - var(--caption-h));
+  max-width: calc(100vw - var(--chrome-x) - var(--nav));
+  max-height: calc(100dvh - var(--chrome-y) - var(--caption-h));
   object-fit: contain;
-  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-drag: none;
 }
+/* Zoomed in: the viewport keeps the fitted size and scrolls around the enlarged image. */
+.image-preview.is-zoomed .image-preview-viewport { overflow: auto; overscroll-behavior: contain; cursor: zoom-out; touch-action: pan-x pan-y; scrollbar-width: none; }
+.image-preview.is-zoomed .image-preview-viewport::-webkit-scrollbar { display: none; }
+.image-preview.is-zoomed .image-preview-image { max-width: none; max-height: none; }
 .image-preview-prev, .image-preview-next { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 120ms, background-color 120ms, opacity 120ms; }
 .image-preview-close:hover, .image-preview-prev:hover:not(:disabled), .image-preview-next:hover:not(:disabled) { color: var(--text); background: var(--surface); }
 .image-preview-prev:disabled, .image-preview-next:disabled { opacity: 0.3; cursor: default; }
@@ -205,6 +215,39 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 .image-preview-title:empty, .image-preview-description:empty { display: none; }
 .image-preview-original { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 32px; padding: 0 0.75rem; color: var(--text); font-size: 0.8125rem; text-decoration: none; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
 .image-preview-original:hover { color: var(--accent); border-color: var(--accent); }
+/* Touch screens swipe between images, so the side arrows give their space to the image. */
+@media (hover: none) and (pointer: coarse) {
+  .image-preview.has-nav { --nav: 0px; }
+  .image-preview-prev, .image-preview-next { display: none !important; }
+}
+/* Phones: a full-screen viewer with the image edge to edge. */
+@media (max-width: 760px) {
+  .image-preview {
+    --chrome-x: 0px;
+    --chrome-y: calc(env(safe-area-inset-top) + env(safe-area-inset-bottom) + 1rem + 32px + 0.375rem + 0.625rem);
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+  }
+  .image-preview::backdrop { background: var(--background); }
+  .image-preview-panel {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    padding: calc(env(safe-area-inset-top) + 0.5rem) 0 calc(env(safe-area-inset-bottom) + 0.5rem);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .image-preview-close { margin-right: 0.5rem; }
+  .image-preview-stage { flex: 1; min-height: 0; }
+  .image-preview-caption { padding: 0 1rem; }
+}
 .image-preview[open] { animation: preview-appear 120ms ease-out; }
 @keyframes preview-appear { from { opacity: 0; transform: scale(0.985); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .image-preview[open] { animation: none; } }

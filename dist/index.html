@@ -17,10 +17,10 @@
     <meta name="twitter:description" content="Professional experience, skills, selected projects, and resume. Based in Metro Vancouver.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script src="theme.js?v=20261016-4"></script>
-    <link rel="stylesheet" href="styles.css?v=20261207-4">
+    <link rel="stylesheet" href="styles.css?v=20261207-6">
     <script src="config.js" defer></script>
     <script src="app.js" defer></script>
-    <script src="image-preview.js?v=20261207-1" defer></script>
+    <script src="image-preview.js?v=20261207-2" defer></script>
     <script src="swivel-gallery.js?v=20261207-1" defer></script>
     <script src="gerrymander-gallery.js?v=20261207-1" defer></script>
     <script src="grandstrategy-gallery.js?v=20261207-1" defer></script>
@@ -185,18 +185,20 @@
                   </a>
                   <figcaption><strong>System theme</strong><span>Number row · Safari</span></figcaption>
                 </figure>
-                <figure class="swivel-slide swivel-slide-wide" id="swivel-shot-7">
-                  <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-predictions.png" aria-label="View full-size predictive text keyboard crop">
-                    <img src="assets/swivel-predictions.png" width="1320" height="1200" alt="Close view of Swivel suggesting Beautiful and Beauty while typing Beaut in Messages." loading="lazy">
-                  </a>
-                  <figcaption><strong>Predictive text</strong><span>Keyboard close-up · Messages</span></figcaption>
-                </figure>
-                <figure class="swivel-slide swivel-slide-wide" id="swivel-shot-8">
-                  <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-synthwave.png" aria-label="View full-size Synthwave keyboard crop">
-                    <img src="assets/swivel-synthwave.png" width="1320" height="1200" alt="Close view of the cyan and magenta Synthwave keyboard with word suggestions while searching in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>Synthwave</strong><span>Keyboard close-up · Safari</span></figcaption>
-                </figure>
+                <div class="swivel-slide swivel-slide-stack">
+                  <figure class="swivel-stack-item" id="swivel-shot-7">
+                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-predictions.png" aria-label="View full-size predictive text keyboard crop">
+                      <img src="assets/swivel-predictions.png" width="1320" height="1200" alt="Close view of Swivel suggesting Beautiful and Beauty while typing Beaut in Messages." loading="lazy">
+                    </a>
+                    <figcaption><strong>Predictive text</strong><span>Keyboard close-up · Messages</span></figcaption>
+                  </figure>
+                  <figure class="swivel-stack-item" id="swivel-shot-8">
+                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-synthwave.png" aria-label="View full-size Synthwave keyboard crop">
+                      <img src="assets/swivel-synthwave.png" width="1320" height="1200" alt="Close view of the cyan and magenta Synthwave keyboard with word suggestions while searching in Safari." loading="lazy">
+                    </a>
+                    <figcaption><strong>Synthwave</strong><span>Keyboard close-up · Safari</span></figcaption>
+                  </figure>
+                </div>
                 <figure class="swivel-slide" id="swivel-shot-9">
                   <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint-symbols.png" aria-label="View full-size Blueprint symbol keyboard">
                     <img src="assets/swivel-blueprint-symbols.png" width="1320" height="2868" alt="Blue Blueprint Swivel keyboard showing its number and symbol layer in Safari." loading="lazy">
@@ -405,7 +407,9 @@
           <button class="image-preview-prev" type="button" aria-label="Previous image" hidden>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="m14.5 6-6 6 6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
           </button>
-          <img class="image-preview-image" alt="">
+          <div class="image-preview-viewport">
+            <img class="image-preview-image" alt="">
+          </div>
           <button class="image-preview-next" type="button" aria-label="Next image" hidden>
             <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="m9.5 6 6 6-6 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></svg>
           </button>
