@@ -22,7 +22,7 @@
     previewImage.src = image.currentSrc || image.src;
     previewImage.alt = image.alt;
     dialog.showModal();
-    closeButton.focus();
+    dialog.focus();
   });
 
   closeButton.addEventListener("click", () => dialog.close());
