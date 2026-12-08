@@ -289,16 +289,23 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
   .grandstrategy-gallery-controls { margin-left: auto; }
 }
 
-/* Carousels: previous and next buttons sit on either side of the track. */
-.swivel-gallery, .gerrymander-gallery, .grandstrategy-gallery { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 0.5rem; }
+/* Carousels: the track spans the text column; previous and next buttons sit on either side of it. */
+.swivel-gallery, .gerrymander-gallery, .grandstrategy-gallery { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; }
 .swivel-gallery-heading, .gerrymander-gallery-heading, .grandstrategy-gallery-heading { display: contents; }
 .swivel-gallery-controls:not([hidden]), .gerrymander-gallery-controls:not([hidden]), .grandstrategy-gallery-controls:not([hidden]) { display: contents; }
-.swivel-gallery-prev, .gerrymander-gallery-prev, .grandstrategy-gallery-prev { grid-column: 1; grid-row: 1; }
-.swivel-gallery-track, .gerrymander-gallery-track, .grandstrategy-gallery-track { grid-column: 2; grid-row: 1; }
-.swivel-gallery-next, .gerrymander-gallery-next, .grandstrategy-gallery-next { grid-column: 3; grid-row: 1; }
-/* Center the buttons on the images rather than on image plus caption. */
-.swivel-gallery-controls button, .gerrymander-gallery-controls button, .grandstrategy-gallery-controls button { margin-bottom: 3.25rem; }
+/* The track's 0.25rem inner padding keeps focus rings visible; pull it out so slides line up with the paragraphs. */
+.swivel-gallery-track, .gerrymander-gallery-track, .grandstrategy-gallery-track { grid-column: 1; grid-row: 1; margin-inline: -0.25rem; }
+.swivel-gallery-prev, .gerrymander-gallery-prev, .grandstrategy-gallery-prev, .swivel-gallery-next, .gerrymander-gallery-next, .grandstrategy-gallery-next { position: relative; z-index: 1; grid-column: 1; grid-row: 1; margin-bottom: 3.25rem; box-shadow: 0 2px 8px rgb(0 0 0 / 18%); }
+.swivel-gallery-prev, .gerrymander-gallery-prev, .grandstrategy-gallery-prev { justify-self: start; margin-inline-start: 0.5rem; }
+.swivel-gallery-next, .gerrymander-gallery-next, .grandstrategy-gallery-next { justify-self: end; margin-inline-end: 0.5rem; }
+.swivel-gallery-controls button:disabled, .gerrymander-gallery-controls button:disabled, .grandstrategy-gallery-controls button:disabled { opacity: 0; pointer-events: none; }
+/* With room beside the text column, the buttons move outside it. */
+@media (min-width: 1080px) {
+  .swivel-gallery-prev, .gerrymander-gallery-prev, .grandstrategy-gallery-prev, .swivel-gallery-next, .gerrymander-gallery-next, .grandstrategy-gallery-next { box-shadow: none; }
+  .swivel-gallery-prev, .gerrymander-gallery-prev, .grandstrategy-gallery-prev { margin-inline-start: calc(-40px - 0.75rem); }
+  .swivel-gallery-next, .gerrymander-gallery-next, .grandstrategy-gallery-next { margin-inline-end: calc(-40px - 0.75rem); }
+  .swivel-gallery-controls button:disabled, .gerrymander-gallery-controls button:disabled, .grandstrategy-gallery-controls button:disabled { opacity: 0.4; pointer-events: auto; }
+}
 @media (max-width: 600px) {
-  .swivel-gallery, .gerrymander-gallery, .grandstrategy-gallery { column-gap: 0.25rem; }
   .gerrymander-gallery-controls button, .grandstrategy-gallery-controls button { width: 36px; height: 36px; }
 }
