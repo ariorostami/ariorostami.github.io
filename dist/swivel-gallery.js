@@ -5,8 +5,7 @@
   const controls = gallery?.querySelector(".swivel-gallery-controls");
   const previous = controls?.querySelector(".swivel-gallery-prev");
   const next = controls?.querySelector(".swivel-gallery-next");
-  const count = controls?.querySelector(".swivel-gallery-count");
-  if (!track || !controls || !previous || !next || !count || !slides.length) return;
+  if (!track || !controls || !previous || !next || !slides.length) return;
 
   controls.hidden = false;
   let current = 0;
@@ -17,7 +16,6 @@
       const distance = Math.abs(slide.getBoundingClientRect().left - trackLeft);
       return distance < best.distance ? { index, distance } : best;
     }, { index: 0, distance: Infinity }).index;
-    count.textContent = (current + 1) + " of " + slides.length;
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
   };
@@ -29,7 +27,6 @@
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
     });
     current = target;
-    count.textContent = (current + 1) + " of " + slides.length;
     previous.disabled = current === 0;
     next.disabled = current === slides.length - 1;
   };
