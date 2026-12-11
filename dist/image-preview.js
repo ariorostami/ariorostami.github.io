@@ -117,6 +117,8 @@
   const zoomOut = (animate = false) => applyZoom({ scale: 1, x: 0, y: 0 }, animate);
   // Scale to `scale` so the image point that was under `origin` (at zoom `from`) ends up under (clientX, clientY).
   const zoomAround = (scale, clientX, clientY, from = zoom, origin = { x: clientX, y: clientY }) => {
+    // Limit the scale first, so pinching past the maximum holds the image still instead of shifting it.
+    scale = Math.min(MAX_ZOOM, Math.max(1, scale));
     const box = viewport.getBoundingClientRect();
     const contentX = (origin.x - box.left - from.x) / from.scale;
     const contentY = (origin.y - box.top - from.y) / from.scale;
