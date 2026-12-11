@@ -208,8 +208,8 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
 /* The previous and next images wait off to the side and slide in with the swipe. */
 .image-preview-neighbour { position: absolute; top: 50%; left: 50%; transform-origin: 50% 50%; pointer-events: none; }
 .image-preview-neighbour[hidden] { display: none; }
-/* Zoomed in: the viewport keeps the fitted size and clips the enlarged image. */
-.image-preview.is-zoomed .image-preview-viewport { overflow: hidden; cursor: zoom-out; }
+/* Zoomed in: the enlarged image spreads into the viewer's free space; the script clips it to that space. */
+.image-preview.is-zoomed .image-preview-viewport { position: relative; z-index: 1; cursor: zoom-out; }
 .image-preview.is-zoomed .image-preview-neighbour { visibility: hidden; }
 .image-preview-prev, .image-preview-next { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 120ms, background-color 120ms, opacity 120ms; }
 @media (hover: hover) { .image-preview-close:hover, .image-preview-prev:hover:not(:disabled), .image-preview-next:hover:not(:disabled) { color: var(--text); background: var(--surface); } }

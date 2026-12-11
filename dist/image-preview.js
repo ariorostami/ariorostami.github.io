@@ -57,24 +57,61 @@
   };
 
   // Zoom: the image keeps its fitted size in the layout and is scaled and moved with a transform,
-  // so pinching, panning and tapping all work on the same state.
+  // so pinching, panning and tapping all work on the same state. Zoomed in, it may grow past its
+  // fitted box into all the free space of the viewer: between the close button and the caption,
+  // and across the full width (beside the arrows on wider screens).
   const MAX_ZOOM = 4;
   let zoom = { scale: 1, x: 0, y: 0 };
   const isZoomed = () => zoom.scale > 1;
   const fittedSize = () => ({ width: previewImage.offsetWidth, height: previewImage.offsetHeight });
+  const stageBounds = () => {
+    const panelBox = panel.getBoundingClientRect();
+    const box = viewport.getBoundingClientRect();
+    let left = panelBox.left + panel.clientLeft;
+    let right = panelBox.right - panel.clientLeft;
+    for (const button of [previousButton, nextButton]) {
+      if (button.hidden) continue;
+      const b = button.getBoundingClientRect();
+      // Only arrows beside the image (not below it) narrow the space.
+      if (b.bottom <= box.top || b.top >= box.bottom) continue;
+      if (b.right <= box.left + 1) left = Math.max(left, b.right);
+      else if (b.left >= box.right - 1) right = Math.min(right, b.left);
+    }
+    const top = Math.min(box.top, closeButton.getBoundingClientRect().bottom);
+    const bottom = Math.max(box.bottom, caption.getBoundingClientRect().top);
+    return { box, left: Math.min(left, box.left), right: Math.max(right, box.right), top, bottom };
+  };
+  // Keep the enlarged image covering the free space, or centred in it while it is still smaller.
+  const clampAxis = (offset, size, start, end, origin) => {
+    const free = end - start;
+    if (size <= free) return start - origin + (free - size) / 2;
+    return Math.min(start - origin, Math.max(end - origin - size, offset));
+  };
   const clampZoom = (scale, x, y) => {
     const { width, height } = fittedSize();
     scale = Math.min(MAX_ZOOM, Math.max(1, scale));
+    if (scale === 1) return { scale, x: 0, y: 0 };
+    const { box, left, right, top, bottom } = stageBounds();
     return {
       scale,
-      x: Math.min(0, Math.max(width - width * scale, x)),
-      y: Math.min(0, Math.max(height - height * scale, y)),
+      x: clampAxis(x, width * scale, left, right, box.left),
+      y: clampAxis(y, height * scale, top, bottom, box.top),
     };
   };
   const applyZoom = (next, animate = false) => {
     zoom = next;
     previewImage.style.transition = animate && !reducedMotion.matches ? "transform 200ms ease-out" : "";
     previewImage.style.transform = isZoomed() ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` : "";
+    if (isZoomed()) {
+      // Show the image across the free space and clip it at that space's edges.
+      const { box, left, right, top, bottom } = stageBounds();
+      viewport.style.clipPath = `inset(${top - box.top}px ${box.right - right}px ${box.bottom - bottom}px ${left - box.left}px)`;
+    } else if (!animate || reducedMotion.matches) {
+      viewport.style.removeProperty("clip-path");
+    } else {
+      // Keep the wider clip while the zoom-out animation shrinks the image back into its box.
+      afterTransition(previewImage, () => { if (!isZoomed()) viewport.style.removeProperty("clip-path"); });
+    }
     dialog.classList.toggle("is-zoomed", isZoomed());
   };
   const zoomOut = (animate = false) => applyZoom({ scale: 1, x: 0, y: 0 }, animate);
@@ -244,7 +281,7 @@
     pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
     if (pointers.size === 2) {
       gesture = { type: "pinch", start: midpoint(), from: { ...zoom } };
-      setStrip(0, true);
+      setStrip(0);
     } else if (pointers.size === 1) {
       gesture = { type: "pending", x: event.clientX, y: event.clientY, from: { ...zoom }, samples: [{ x: event.clientX, t: event.timeStamp }] };
     }
@@ -330,6 +367,7 @@
   }, { passive: false });
 
   dialog.addEventListener("close", () => {
+    if (dialog.open) return; // already reopened
     pointers.clear();
     gesture = null;
     sliding = false;
