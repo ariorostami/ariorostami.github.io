@@ -37,8 +37,8 @@
         <nav aria-label="Main navigation">
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
           <a href="#projects">Projects</a>
+          <a href="#education">Education</a>
           <a href="#contact">Contact</a>
           <a href="assets/Ario-Rostami-Resume.pdf">Resume</a>
         </nav>
@@ -55,7 +55,7 @@
           <h1 id="intro-title">Ario Rostami</h1>
           <p class="intro-role">Full-Stack Software Engineer</p>
           <p class="location">Metro Vancouver, BC</p>
-          <p class="intro-summary">Full-stack engineer with 3+ years building production web applications in C#/.NET, Angular, TypeScript, PHP, and MySQL. B.Sc. in Computer Science from UBC, with experience in cross-application search, database design, REST integrations, and automated testing.</p>
+          <p class="intro-summary">Full-stack engineer with 3+ years building production web applications in C#/.NET, Angular, TypeScript, PHP and MySQL. Recent projects include a published browser extension, a native iOS keyboard and a multiplayer strategy game.</p>
           <div class="intro-links">
             <a class="resume-primary" href="assets/Ario-Rostami-Resume.pdf">View resume <span>PDF</span></a>
             <a href="assets/Ario-Rostami-Resume.pdf" download="Ario-Rostami-Resume.pdf">Download PDF</a>
@@ -79,13 +79,13 @@
               </div>
             </div>
             <ul class="experience-points">
-              <li>Built and expanded a production healthcare management platform in C#/.NET, Angular, TypeScript and MySQL used by approximately 20 internal staff and 4 doctors, working closely with product and marketing to design and ship patient-facing forms, prescription and scheduling functionality.</li>
-              <li>Owned the setup, configuration, and ongoing maintenance of CI/CD pipelines using GitHub Actions, automating build, testing, and deployment workflows.</li>
-              <li>Designed and built a cross-application full-text search system over patient and operational records (MySQL FULLTEXT indexes), combining query prioritization, fallback matching and result deduplication; p95 under 500 ms in performance tests.</li>
-              <li>Optimized database schemas, SQL queries, and indexes to improve search and reporting performance.</li>
-              <li>Built a PHP/MySQL analytics platform for marketing and user data that contributed to a 20% increase in conversion rates.</li>
-              <li>Troubleshot production issues across the stack and third-party integrations; wrote automated tests to catch regressions earlier and deploy more reliably.</li>
-              <li>Developed REST APIs and integrations with services including Stripe and Zoho CRM.</li>
+              <li>Built and expanded a healthcare management platform in C#/.NET, Angular, TypeScript and MySQL for about 20 staff and 4 doctors; owned features end to end, from database design to UI, and reviewed teammates’ code.</li>
+              <li>Set up the platform’s Azure infrastructure (App Service, MySQL, Blob Storage, Communication Services), including automated SMS and email appointment reminders and confirmations.</li>
+              <li>Implemented authentication, role-based access control and audit logging for patient records.</li>
+              <li>Built a reusable form builder with e-signatures, PDF generation and file uploads.</li>
+              <li>Built search across tens of thousands of patient and operational records using MySQL full-text indexes, with ranking, fallback matching and deduplication; p95 under 500 ms.</li>
+              <li>Integrated Stripe payments, webhooks and Zoho CRM; built a PHP/MySQL analytics platform that contributed to a 20% conversion increase.</li>
+              <li>Owned GitHub Actions CI/CD and the automated test suite for builds, testing and deployment.</li>
             </ul>
           </article>
           <article class="experience-entry" aria-labelledby="broadcom-title">
@@ -101,9 +101,8 @@
             </div>
             <p class="role-context">AppNeta Performance Manager</p>
             <ul class="experience-points">
-              <li>Built Python and Selenium test suites (unit, integration, end-to-end, regression and performance) for AppNeta Performance Manager and its REST APIs.</li>
-              <li>Configured and maintained CI/CD pipelines in TeamCity to automate application builds and test execution, supporting regression testing, defect verification, and QA workflows.</li>
-              <li>Investigated defects across application layers, reproduced issues and verified fixes.</li>
+              <li>Built Python and Selenium test suites covering unit, integration, end-to-end, regression and performance testing for AppNeta Performance Manager and its REST APIs.</li>
+              <li>Maintained TeamCity CI/CD pipelines for builds and automated tests; reproduced defects and verified fixes.</li>
             </ul>
           </article>
         </section>
@@ -112,136 +111,15 @@
           <h2 id="skills-title">Skills</h2>
           <dl class="skill-list">
             <div><dt>Languages</dt><dd>C#, TypeScript / JavaScript, SQL, Swift, Python, PHP</dd></div>
-            <div><dt>Frameworks</dt><dd>.NET / ASP.NET Core, Angular, React, Node.js, Fastify</dd></div>
-            <div><dt>Databases &amp; APIs</dt><dd>MySQL, PostgreSQL, Drizzle, REST APIs, schema and index design</dd></div>
-            <div><dt>Development &amp; testing</dt><dd>Git, Docker, Selenium, Vitest / jsdom, GitHub Actions, TeamCity, AWS, Azure, Claude Code, Codex</dd></div>
+            <div><dt>Frameworks &amp; testing</dt><dd>.NET, ASP.NET Core, Angular, React, Node.js, Fastify, Godot, Selenium, xUnit, Vitest, Playwright</dd></div>
+            <div><dt>Data &amp; APIs</dt><dd>MySQL, PostgreSQL, Drizzle, relational schema and index design, REST APIs, Swagger</dd></div>
+            <div><dt>Cloud &amp; DevOps</dt><dd>Azure, AWS, Docker, Git, GitHub Actions, TeamCity</dd></div>
+            <div><dt>Development tools</dt><dd>Claude Code, Codex</dd></div>
           </dl>
-        </section>
-
-        <section id="education" class="section" aria-labelledby="education-title">
-          <h2 id="education-title">Education</h2>
-          <div class="entry-heading education-entry">
-            <div>
-              <h3>B.Sc. Computer Science</h3>
-              <p>University of British Columbia</p>
-            </div>
-            <div class="entry-meta">
-              <p><time datetime="2018">2018</time> – <time datetime="2023">2023</time></p>
-              <p>Vancouver, BC</p>
-            </div>
-          </div>
         </section>
 
         <section id="projects" class="section" aria-labelledby="projects-title">
           <h2 id="projects-title">Selected projects</h2>
-          <article class="project-entry" aria-labelledby="swivel-title">
-            <div class="project-heading">
-              <h3 id="swivel-title">Swivel</h3>
-              <span class="status">In development</span>
-            </div>
-            <p>Swivel is an iOS keyboard for one-handed typing, swipe input, and clipboard history. Flick the spacebar to shift the keys left or right, glide across letters to write, and keep recent clips within reach.</p>
-            <p class="secondary-copy">Choose a theme, add a number row, and tune the layout to your hands. Suggestions, autocorrection, and emoji search run on-device; GIF search is optional.</p>
-            <p class="project-technologies">Swift · iOS app · Custom keyboard · On-device typing</p>
-            <div class="project-links">
-              <a href="/swivel/privacy/">Privacy policy</a>
-              <a href="/swivel/dictionary/">English dictionary and credits</a>
-            </div>
-            <div class="swivel-gallery" aria-label="Swivel keyboard gallery">
-              <div class="swivel-gallery-heading">
-                <div class="swivel-gallery-controls" hidden>
-                  <button class="swivel-gallery-prev" type="button" aria-label="Previous Swivel image">‹</button>
-                  <button class="swivel-gallery-next" type="button" aria-label="Next Swivel image">›</button>
-                </div>
-              </div>
-              <div class="swivel-gallery-track" tabindex="0" aria-label="Swivel screenshots and promotional images. Scroll or use the arrow keys to see more.">
-                <figure class="swivel-slide" id="swivel-shot-1">
-                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-swipe-promo.png" aria-label="View full-size Swivel swipe typing illustration">
-                    <img src="assets/swivel-swipe-promo.png" width="1320" height="2868" alt="Branded Swivel illustration showing a swipe trail over the keyboard and the words Swipe to write." loading="lazy">
-                  </a>
-                  <figcaption><strong>Swipe to write</strong><span>Promotional design</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-2">
-                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-one-handed-promo.png?v=20261201-3" aria-label="View full-size Flick into one-handed mode promotional image">
-                    <img src="assets/swivel-one-handed-promo.png?v=20261201-3" width="1320" height="2868" alt="Swivel promotional image showing the Pastel Pop keyboard in one-handed mode with the smaller settings cog and the headline Flick into one-handed mode." loading="lazy">
-                  </a>
-                  <figcaption><strong>Flick into one-handed mode</strong><span>Promotional design</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-3">
-                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-number-row-promo.png" aria-label="View full-size optional number row promotional image">
-                    <img src="assets/swivel-number-row-promo.png" width="1320" height="2868" alt="Swivel promotional image showing the optional number row alongside its layout setting." loading="lazy">
-                  </a>
-                  <figcaption><strong>Number row, your way</strong><span>Promotional design</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-4">
-                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-one-handed.png" aria-label="View full-size System theme keyboard in one-handed mode">
-                    <img src="assets/swivel-system-one-handed.png" width="1320" height="2868" alt="Swivel System theme shifted to the right for one-handed typing while searching in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>One-handed mode</strong><span>System theme · number row</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-5">
-                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint.png" aria-label="View full-size Blueprint theme keyboard">
-                    <img src="assets/swivel-blueprint.png" width="1320" height="2868" alt="Blue Blueprint theme Swivel keyboard with word suggestions while searching in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>Blueprint</strong><span>Predictive text</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-6">
-                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-number-row.png" aria-label="View full-size System theme keyboard with number row">
-                    <img src="assets/swivel-system-number-row.png" width="1320" height="2868" alt="Swivel System theme keyboard with a number row while searching in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>System theme</strong><span>Number row</span></figcaption>
-                </figure>
-                <div class="swivel-slide swivel-slide-stack">
-                  <figure class="swivel-stack-item" id="swivel-shot-7">
-                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-predictions.png" aria-label="View full-size predictive text keyboard crop">
-                      <img src="assets/swivel-predictions.png" width="1320" height="1200" alt="Close view of Swivel suggesting Beautiful and Beauty while typing Beaut in Messages." loading="lazy">
-                    </a>
-                    <figcaption><strong>Predictive text</strong><span>Keyboard close-up · Messages</span></figcaption>
-                  </figure>
-                  <figure class="swivel-stack-item" id="swivel-shot-8">
-                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-synthwave.png" aria-label="View full-size Synthwave keyboard crop">
-                      <img src="assets/swivel-synthwave.png" width="1320" height="1200" alt="Close view of the cyan and magenta Synthwave keyboard with word suggestions while searching in Safari." loading="lazy">
-                    </a>
-                    <figcaption><strong>Synthwave</strong><span>Keyboard close-up</span></figcaption>
-                  </figure>
-                </div>
-                <figure class="swivel-slide" id="swivel-shot-9">
-                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-pastel-one-handed.png" aria-label="View full-size Pastel Pop keyboard in one-handed mode">
-                    <img src="assets/swivel-pastel-one-handed.png" width="1320" height="2868" alt="Pastel Pop Swivel keyboard shifted to the right for one-handed typing in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>Pastel Pop</strong><span>One-handed mode</span></figcaption>
-                </figure>
-                <figure class="swivel-slide" id="swivel-shot-10">
-                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint-symbols.png" aria-label="View full-size Blueprint symbol keyboard">
-                    <img src="assets/swivel-blueprint-symbols.png" width="1320" height="2868" alt="Blue Blueprint Swivel keyboard showing its number and symbol layer in Safari." loading="lazy">
-                  </a>
-                  <figcaption><strong>More than letters</strong><span>Symbols · Blueprint theme</span></figcaption>
-                </figure>
-              </div>
-            </div>
-          </article>
-          <!-- Temporarily hidden; remove hidden to restore Moneycomb. -->
-          <article class="project-entry" aria-labelledby="moneycomb-title" hidden>
-            <div class="project-heading">
-              <h3 id="moneycomb-title">Moneycomb</h3>
-              <span class="status">In development</span>
-            </div>
-            <div class="moneycomb-details">
-              <div class="project-copy">
-                <p>A household finance app for shared budgeting, multi-currency net worth tracking, savings and investment contributions, and financial independence (FIRE) planning.</p>
-                <p class="secondary-copy">Household permissions, original-currency records with dated conversion, and tested deterministic scenario comparison.</p>
-                <p class="project-technologies">TypeScript · React · Fastify · PostgreSQL · Drizzle</p>
-                <div id="moneycomb-links" class="project-links"><span class="project-availability">Demo not yet published.</span></div>
-              </div>
-              <figure class="project-figure">
-                <a class="screenshot-link" href="assets/moneycomb-overview-desktop.png" aria-label="View full-size Moneycomb overview screenshot, with synthetic data">
-                  <img src="assets/moneycomb-overview-desktop.png" width="1440" height="1564" alt="Moneycomb overview of a fictional household's budget and net worth." loading="lazy">
-                </a>
-                <figcaption>
-                  <span>Synthetic demo data</span>
-                </figcaption>
-              </figure>
-            </div>
-          </article>
           <article class="project-entry" aria-labelledby="reddit-title">
             <div class="project-heading">
               <h3 id="reddit-title">Reddit Sign-In Popup Blocker</h3>
@@ -250,50 +128,6 @@
             <p>Published Chrome and Firefox extension, with 1,000+ Chrome users and 300+ daily Firefox users, that dismisses Reddit sign-in popups without extension API permissions, network calls, or data collection.</p>
             <p class="project-technologies">JavaScript · Manifest V3 · Vitest / jsdom · GitHub Actions</p>
             <div id="reddit-links" class="project-links" hidden></div>
-          </article>
-          <article class="project-entry" aria-labelledby="gerrymander-title">
-            <div class="project-heading">
-              <h3 id="gerrymander-title"><a href="gerrymander/">Gerrymander.io</a></h3>
-              <span class="status"><time datetime="2026-11">November 2026</time></span>
-            </div>
-            <p>An interactive redistricting sandbox for all 50 U.S. states. Redraw congressional districts and see how boundaries change population balance and modeled partisan outcomes using 2020 Census population and 2024 presidential votes.</p>
-            <p class="secondary-copy">Compare all 435 seats in a national overview, inspect voting units, and track live district statistics and connectivity. Includes undo, district locking, local autosave, and JSON import/export.</p>
-            <p class="project-technologies">React · TypeScript · Vite · MapLibre GL</p>
-            <div id="gerrymander-links" class="project-links" hidden></div>
-            <div class="gerrymander-gallery" role="region" aria-roledescription="carousel" aria-label="Gerrymander app screenshots">
-              <div class="gerrymander-gallery-heading">
-                <div class="gerrymander-gallery-controls" hidden>
-                  <button class="gerrymander-gallery-prev" type="button" aria-label="Previous Gerrymander image">‹</button>
-                  <button class="gerrymander-gallery-next" type="button" aria-label="Next Gerrymander image">›</button>
-                </div>
-              </div>
-              <div class="gerrymander-gallery-track" tabindex="0" aria-label="Gerrymander screenshots. Scroll or use the arrow keys to see more.">
-                <figure class="gerrymander-slide">
-                  <a class="gerrymander-screenshot" href="assets/gerrymander-national-overview.webp" aria-label="View full-size national overview screenshot">
-                    <img src="assets/gerrymander-national-overview.webp" width="3200" height="2000" alt="Gerrymander national overview showing congressional districts across the United States and modeled Democratic and Republican seat totals." loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><strong>The national picture</strong><span>All 435 seats, modeled vote shares, and plan checks in one view.</span></figcaption>
-                </figure>
-                <figure class="gerrymander-slide">
-                  <a class="gerrymander-screenshot" href="assets/gerrymander-district-editor.webp" aria-label="View full-size district editor screenshot">
-                    <img src="assets/gerrymander-district-editor.webp" width="3200" height="2000" alt="Gerrymander district editor showing North Carolina’s 14 color-coded congressional districts alongside drawing and population controls." loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><strong>Draw district by district</strong><span>North Carolina’s reference map, drawing tools, and population checks.</span></figcaption>
-                </figure>
-                <figure class="gerrymander-slide">
-                  <a class="gerrymander-screenshot" href="assets/gerrymander-election-results.webp" aria-label="View full-size election results screenshot">
-                    <img src="assets/gerrymander-election-results.webp" width="3200" height="2000" alt="North Carolina voting units colored by 2024 presidential election results in the Gerrymander editor." loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><strong>See the vote geography</strong><span>Switch to the 2024 presidential vote layer to explore local patterns.</span></figcaption>
-                </figure>
-                <figure class="gerrymander-slide">
-                  <a class="gerrymander-screenshot" href="assets/gerrymander-massachusetts.webp" aria-label="View full-size Massachusetts election map screenshot">
-                    <img src="assets/gerrymander-massachusetts.webp" width="3200" height="2000" alt="Massachusetts in Gerrymander with a predominantly blue 2024 presidential vote layer, nine labeled congressional districts, and a modeled nine Democratic seats." loading="lazy" decoding="async">
-                  </a>
-                  <figcaption><strong>Explore Massachusetts</strong><span>2024 presidential vote patterns across nine congressional districts.</span></figcaption>
-                </figure>
-              </div>
-            </div>
           </article>
           <article class="project-entry" aria-labelledby="grandstrategy-title">
             <div class="project-heading">
@@ -381,6 +215,172 @@
               </div>
             </div>
           </article>
+          <article class="project-entry" aria-labelledby="swivel-title">
+            <div class="project-heading">
+              <h3 id="swivel-title">Swivel</h3>
+              <span class="status">In development</span>
+            </div>
+            <p>Swivel is an iOS keyboard for one-handed typing, swipe input, and clipboard history. Flick the spacebar to shift the keys left or right, glide across letters to write, and keep recent clips within reach.</p>
+            <p class="secondary-copy">Choose a theme, add a number row, and tune the layout to your hands. Suggestions, autocorrection, and emoji search run on-device; GIF search is optional. A learned re-ranker for swipe candidates raised first-guess accuracy on held-out data from 88.6% to 92.5%, backed by 370+ unit tests.</p>
+            <p class="project-technologies">Swift · iOS app · Custom keyboard · On-device typing</p>
+            <div class="project-links">
+              <a href="/swivel/privacy/">Privacy policy</a>
+              <a href="/swivel/dictionary/">English dictionary and credits</a>
+            </div>
+            <div class="swivel-gallery" aria-label="Swivel keyboard gallery">
+              <div class="swivel-gallery-heading">
+                <div class="swivel-gallery-controls" hidden>
+                  <button class="swivel-gallery-prev" type="button" aria-label="Previous Swivel image">‹</button>
+                  <button class="swivel-gallery-next" type="button" aria-label="Next Swivel image">›</button>
+                </div>
+              </div>
+              <div class="swivel-gallery-track" tabindex="0" aria-label="Swivel screenshots and promotional images. Scroll or use the arrow keys to see more.">
+                <figure class="swivel-slide" id="swivel-shot-1">
+                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-swipe-promo.png" aria-label="View full-size Swivel swipe typing illustration">
+                    <img src="assets/swivel-swipe-promo.png" width="1320" height="2868" alt="Branded Swivel illustration showing a swipe trail over the keyboard and the words Swipe to write." loading="lazy">
+                  </a>
+                  <figcaption><strong>Swipe to write</strong><span>Promotional design</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-2">
+                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-one-handed-promo.png?v=20261201-3" aria-label="View full-size Flick into one-handed mode promotional image">
+                    <img src="assets/swivel-one-handed-promo.png?v=20261201-3" width="1320" height="2868" alt="Swivel promotional image showing the Pastel Pop keyboard in one-handed mode with the smaller settings cog and the headline Flick into one-handed mode." loading="lazy">
+                  </a>
+                  <figcaption><strong>Flick into one-handed mode</strong><span>Promotional design</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-3">
+                  <a class="swivel-screenshot swivel-screenshot-promo" href="assets/swivel-number-row-promo.png" aria-label="View full-size optional number row promotional image">
+                    <img src="assets/swivel-number-row-promo.png" width="1320" height="2868" alt="Swivel promotional image showing the optional number row alongside its layout setting." loading="lazy">
+                  </a>
+                  <figcaption><strong>Number row, your way</strong><span>Promotional design</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-4">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-one-handed.png" aria-label="View full-size System theme keyboard in one-handed mode">
+                    <img src="assets/swivel-system-one-handed.png" width="1320" height="2868" alt="Swivel System theme shifted to the right for one-handed typing while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>One-handed mode</strong><span>System theme · number row</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-5">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint.png" aria-label="View full-size Blueprint theme keyboard">
+                    <img src="assets/swivel-blueprint.png" width="1320" height="2868" alt="Blue Blueprint theme Swivel keyboard with word suggestions while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>Blueprint</strong><span>Predictive text</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-6">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-system-number-row.png" aria-label="View full-size System theme keyboard with number row">
+                    <img src="assets/swivel-system-number-row.png" width="1320" height="2868" alt="Swivel System theme keyboard with a number row while searching in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>System theme</strong><span>Number row</span></figcaption>
+                </figure>
+                <div class="swivel-slide swivel-slide-stack">
+                  <figure class="swivel-stack-item" id="swivel-shot-7">
+                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-predictions.png" aria-label="View full-size predictive text keyboard crop">
+                      <img src="assets/swivel-predictions.png" width="1320" height="1200" alt="Close view of Swivel suggesting Beautiful and Beauty while typing Beaut in Messages." loading="lazy">
+                    </a>
+                    <figcaption><strong>Predictive text</strong><span>Keyboard close-up · Messages</span></figcaption>
+                  </figure>
+                  <figure class="swivel-stack-item" id="swivel-shot-8">
+                    <a class="swivel-screenshot swivel-screenshot-crop" href="assets/swivel-synthwave.png" aria-label="View full-size Synthwave keyboard crop">
+                      <img src="assets/swivel-synthwave.png" width="1320" height="1200" alt="Close view of the cyan and magenta Synthwave keyboard with word suggestions while searching in Safari." loading="lazy">
+                    </a>
+                    <figcaption><strong>Synthwave</strong><span>Keyboard close-up</span></figcaption>
+                  </figure>
+                </div>
+                <figure class="swivel-slide" id="swivel-shot-9">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-pastel-one-handed.png" aria-label="View full-size Pastel Pop keyboard in one-handed mode">
+                    <img src="assets/swivel-pastel-one-handed.png" width="1320" height="2868" alt="Pastel Pop Swivel keyboard shifted to the right for one-handed typing in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>Pastel Pop</strong><span>One-handed mode</span></figcaption>
+                </figure>
+                <figure class="swivel-slide" id="swivel-shot-10">
+                  <a class="swivel-screenshot swivel-screenshot-full" href="assets/swivel-blueprint-symbols.png" aria-label="View full-size Blueprint symbol keyboard">
+                    <img src="assets/swivel-blueprint-symbols.png" width="1320" height="2868" alt="Blue Blueprint Swivel keyboard showing its number and symbol layer in Safari." loading="lazy">
+                  </a>
+                  <figcaption><strong>More than letters</strong><span>Symbols · Blueprint theme</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <!-- Temporarily hidden; remove hidden to restore Moneycomb. -->
+          <article class="project-entry" aria-labelledby="gerrymander-title">
+            <div class="project-heading">
+              <h3 id="gerrymander-title"><a href="gerrymander/">Gerrymander.io</a></h3>
+              <span class="status"><time datetime="2026-11">November 2026</time></span>
+            </div>
+            <p>An interactive redistricting sandbox for all 50 U.S. states. Redraw congressional districts and see how boundaries change population balance and modeled partisan outcomes using 2020 Census population and 2024 presidential votes.</p>
+            <p class="secondary-copy">Compare all 435 seats in a national overview, inspect voting units, and track live district statistics and connectivity. Includes undo, district locking, local autosave, and JSON import/export.</p>
+            <p class="project-technologies">React · TypeScript · Vite · MapLibre GL</p>
+            <div id="gerrymander-links" class="project-links" hidden></div>
+            <div class="gerrymander-gallery" role="region" aria-roledescription="carousel" aria-label="Gerrymander app screenshots">
+              <div class="gerrymander-gallery-heading">
+                <div class="gerrymander-gallery-controls" hidden>
+                  <button class="gerrymander-gallery-prev" type="button" aria-label="Previous Gerrymander image">‹</button>
+                  <button class="gerrymander-gallery-next" type="button" aria-label="Next Gerrymander image">›</button>
+                </div>
+              </div>
+              <div class="gerrymander-gallery-track" tabindex="0" aria-label="Gerrymander screenshots. Scroll or use the arrow keys to see more.">
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-national-overview.webp" aria-label="View full-size national overview screenshot">
+                    <img src="assets/gerrymander-national-overview.webp" width="3200" height="2000" alt="Gerrymander national overview showing congressional districts across the United States and modeled Democratic and Republican seat totals." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>The national picture</strong><span>All 435 seats, modeled vote shares, and plan checks in one view.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-district-editor.webp" aria-label="View full-size district editor screenshot">
+                    <img src="assets/gerrymander-district-editor.webp" width="3200" height="2000" alt="Gerrymander district editor showing North Carolina’s 14 color-coded congressional districts alongside drawing and population controls." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Draw district by district</strong><span>North Carolina’s reference map, drawing tools, and population checks.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-election-results.webp" aria-label="View full-size election results screenshot">
+                    <img src="assets/gerrymander-election-results.webp" width="3200" height="2000" alt="North Carolina voting units colored by 2024 presidential election results in the Gerrymander editor." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>See the vote geography</strong><span>Switch to the 2024 presidential vote layer to explore local patterns.</span></figcaption>
+                </figure>
+                <figure class="gerrymander-slide">
+                  <a class="gerrymander-screenshot" href="assets/gerrymander-massachusetts.webp" aria-label="View full-size Massachusetts election map screenshot">
+                    <img src="assets/gerrymander-massachusetts.webp" width="3200" height="2000" alt="Massachusetts in Gerrymander with a predominantly blue 2024 presidential vote layer, nine labeled congressional districts, and a modeled nine Democratic seats." loading="lazy" decoding="async">
+                  </a>
+                  <figcaption><strong>Explore Massachusetts</strong><span>2024 presidential vote patterns across nine congressional districts.</span></figcaption>
+                </figure>
+              </div>
+            </div>
+          </article>
+          <article class="project-entry" aria-labelledby="moneycomb-title" hidden>
+            <div class="project-heading">
+              <h3 id="moneycomb-title">Moneycomb</h3>
+              <span class="status">In development</span>
+            </div>
+            <div class="moneycomb-details">
+              <div class="project-copy">
+                <p>A household finance app for shared budgeting, multi-currency net worth tracking, savings and investment contributions, and financial independence (FIRE) planning.</p>
+                <p class="secondary-copy">Household permissions, original-currency records with dated conversion, and tested deterministic scenario comparison.</p>
+                <p class="project-technologies">TypeScript · React · Fastify · PostgreSQL · Drizzle</p>
+                <div id="moneycomb-links" class="project-links"><span class="project-availability">Demo not yet published.</span></div>
+              </div>
+              <figure class="project-figure">
+                <a class="screenshot-link" href="assets/moneycomb-overview-desktop.png" aria-label="View full-size Moneycomb overview screenshot, with synthetic data">
+                  <img src="assets/moneycomb-overview-desktop.png" width="1440" height="1564" alt="Moneycomb overview of a fictional household's budget and net worth." loading="lazy">
+                </a>
+                <figcaption>
+                  <span>Synthetic demo data</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+        </section>
+
+        <section id="education" class="section" aria-labelledby="education-title">
+          <h2 id="education-title">Education</h2>
+          <div class="entry-heading education-entry">
+            <div>
+              <h3>B.Sc. Computer Science</h3>
+              <p>University of British Columbia</p>
+            </div>
+            <div class="entry-meta">
+              <p><time datetime="2018">2018</time> – <time datetime="2023">2023</time></p>
+              <p>Vancouver, BC</p>
+            </div>
+          </div>
         </section>
 
         <section id="contact" class="section contact-section" aria-labelledby="contact-title">
