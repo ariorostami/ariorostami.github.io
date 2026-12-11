@@ -12,13 +12,18 @@
     <meta property="og:site_name" content="Ario Rostami">
     <meta property="og:title" content="Ario Rostami — Full-Stack Software Engineer">
     <meta property="og:description" content="Professional experience, skills, selected projects, and resume. Full-stack software engineer based in Metro Vancouver.">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://ariorostami.com/assets/og-card.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ario Rostami, Full-Stack Software Engineer, with screenshots of 1836: Grand Strategy, Gerrymander.io and the Swivel keyboard.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://ariorostami.com/assets/og-card.png">
     <meta name="twitter:title" content="Ario Rostami — Full-Stack Software Engineer">
     <meta name="twitter:description" content="Professional experience, skills, selected projects, and resume. Based in Metro Vancouver.">
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <script src="theme.js?v=20261016-4"></script>
     <link rel="stylesheet" href="styles.css?v=20261207-7">
-    <script src="config.js" defer></script>
+    <script src="config.js?v=20261210-1" defer></script>
     <script src="app.js" defer></script>
     <script src="image-preview.js?v=20261207-2" defer></script>
     <script src="swivel-gallery.js?v=20261207-1" defer></script>
@@ -242,7 +247,7 @@
               <h3 id="reddit-title">Reddit Sign-In Popup Blocker</h3>
               <span class="project-note">Published · Aug 2026</span>
             </div>
-            <p>Published Chrome and Firefox extension that dismisses Reddit sign-in popups without extension API permissions, network calls, or data collection.</p>
+            <p>Published Chrome and Firefox extension, with 1,000+ Chrome users and 300+ daily Firefox users, that dismisses Reddit sign-in popups without extension API permissions, network calls, or data collection.</p>
             <p class="project-technologies">JavaScript · Manifest V3 · Vitest / jsdom · GitHub Actions</p>
             <div id="reddit-links" class="project-links" hidden></div>
           </article>
@@ -295,8 +300,8 @@
               <h3 id="grandstrategy-title">1836: Grand Strategy</h3>
               <span class="status">In development</span>
             </div>
-            <p>An original grand-strategy game set from 1836 to 1936, inspired by Victoria II and rebuilt to be faster, deeper and easier to read. Guide a nation through industrialization, reform, colonial rivalry and the road to the Great War on a whole-world map of about 3,500 provinces and 219 countries, with historically traced borders.</p>
-            <p class="secondary-copy">Great and minor powers follow their own stories, told in chapters with real choices, alongside world-changing events such as the revolutions of 1848 and alternate-history paths to new borders. Research a 131-invention tech tree, trade through a home, sphere and world market, and end wars at a negotiated peace table where allies can sign or fight on alone. Computer-controlled nations guard their borders and pursue their own goals, every number has a tooltip that explains it, and 3D armies and fleets fight on the map. The simulation is a deterministic fixed-point C# library kept separate from the Godot front end, so Steam multiplayer runs in lockstep and a full in-game year simulates in seconds.</p>
+            <p>An original grand-strategy game set from 1836 to 1936, inspired by Victoria II. Guide a nation through industrialization, reform and colonial rivalry on a whole-world map, with national stories told in chapters, a negotiated peace table, and a tooltip that explains every number.</p>
+            <p class="secondary-copy">The simulation is a deterministic C# library, separate from the Godot front end, built on fixed-point math and seeded randomness so every player’s game stays identical. That enables lockstep multiplayer over Steam, covered by about 300 automated tests, including play over unreliable networks and recovery when a game falls out of step.</p>
             <p class="project-technologies">C# · .NET 8 · Godot 4 · Deterministic lockstep · Steamworks · xUnit</p>
             <div id="grandstrategy-links" class="project-links"><span class="project-availability">Windows, macOS and Linux. Not yet released.</span></div>
             <div class="grandstrategy-gallery" role="region" aria-roledescription="carousel" aria-label="1836: Grand Strategy screenshots">
@@ -380,17 +385,11 @@
 
         <section id="contact" class="section contact-section" aria-labelledby="contact-title">
           <h2 id="contact-title">Contact</h2>
-          <h3>Professional</h3>
           <div class="contact-links">
             <a href="mailto:ariorostamipro@gmail.com">ariorostamipro@gmail.com</a>
             <a href="tel:+16723896867">+1 (672) 389-6867</a>
             <a href="https://www.linkedin.com/in/ario-rostami/">LinkedIn</a>
             <a href="https://github.com/ariorostami">GitHub</a>
-          </div>
-          <h3>Personal / backup</h3>
-          <div class="contact-links">
-            <a href="mailto:mariomr6@gmail.com">mariomr6@gmail.com</a>
-            <a href="tel:+17075902978">+1 (707) 590-2978</a>
           </div>
         </section>
       </main>

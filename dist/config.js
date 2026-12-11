@@ -9,8 +9,8 @@ window.PORTFOLIO_CONFIG = {
     repositoryUrl: '',
   },
   reddit: {
-    chromeUrl: '',
-    firefoxUrl: '',
-    repositoryUrl: '',
+    chromeUrl: 'https://chromewebstore.google.com/detail/reddit-sign-in-popup-bloc/kmklmilfkklkfomkkghabbfblcmmbfij',
+    firefoxUrl: 'https://addons.mozilla.org/en-US/firefox/addon/reddit-sign-in-popup-blocker/',
+    repositoryUrl: 'https://github.com/ariorostami/reddit-sign-in-popup-blocker',
   },
 };
