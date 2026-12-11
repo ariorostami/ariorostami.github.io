@@ -186,10 +186,12 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
   border: 1px solid var(--line);
   border-radius: 6px;
   box-shadow: 0 1rem 3rem rgb(0 0 0 / 35%);
+  overflow: hidden;
 }
 .image-preview-close { display: grid; margin: 0 0 0.375rem auto; place-items: center; width: 32px; height: 32px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 120ms, background-color 120ms; }
 .image-preview-stage { display: flex; align-items: center; justify-content: center; gap: 0.25rem; }
-.image-preview-viewport { flex: none; line-height: 0; cursor: zoom-in; touch-action: pan-y; }
+/* The viewer handles every touch on the image itself: pinch, pan, tap and swipe. */
+.image-preview-viewport { position: relative; flex: none; line-height: 0; cursor: zoom-in; touch-action: none; }
 .image-preview-image {
   display: block;
   width: auto;
@@ -197,13 +199,18 @@ h3 { font-size: 1.125rem; letter-spacing: -0.015em; }
   max-width: calc(100vw - var(--chrome-x) - var(--nav));
   max-height: calc(100dvh - var(--chrome-y) - var(--caption-h));
   object-fit: contain;
+  transform-origin: 0 0;
   user-select: none;
+  -webkit-user-select: none;
   -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
-/* Zoomed in: the viewport keeps the fitted size and scrolls around the enlarged image. */
-.image-preview.is-zoomed .image-preview-viewport { overflow: auto; overscroll-behavior: contain; cursor: zoom-out; touch-action: pan-x pan-y; scrollbar-width: none; }
-.image-preview.is-zoomed .image-preview-viewport::-webkit-scrollbar { display: none; }
-.image-preview.is-zoomed .image-preview-image { max-width: none; max-height: none; }
+/* The previous and next images wait off to the side and slide in with the swipe. */
+.image-preview-neighbour { position: absolute; top: 50%; left: 50%; transform-origin: 50% 50%; pointer-events: none; }
+.image-preview-neighbour[hidden] { display: none; }
+/* Zoomed in: the viewport keeps the fitted size and clips the enlarged image. */
+.image-preview.is-zoomed .image-preview-viewport { overflow: hidden; cursor: zoom-out; }
+.image-preview.is-zoomed .image-preview-neighbour { visibility: hidden; }
 .image-preview-prev, .image-preview-next { flex: none; display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--muted); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color 120ms, background-color 120ms, opacity 120ms; }
 @media (hover: hover) { .image-preview-close:hover, .image-preview-prev:hover:not(:disabled), .image-preview-next:hover:not(:disabled) { color: var(--text); background: var(--surface); } }
 .image-preview-prev:disabled, .image-preview-next:disabled { opacity: 0.3; cursor: default; }
