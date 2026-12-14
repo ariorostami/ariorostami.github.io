@@ -44,7 +44,7 @@
         <section class="intro" aria-labelledby="policy-title">
           <h1 id="policy-title">Swivel privacy policy</h1>
           <p class="intro-role">iOS keyboard</p>
-          <p class="policy-meta">Effective date: December 1, 2026</p>
+          <p class="policy-meta">Effective date: December 14, 2026</p>
           <p class="intro-summary">Swivel is an iOS keyboard and companion app by Ario Rostami. This policy describes the current app. Swivel has no account, no analytics, no ads, and no tracking, and it does not sell your data. What you type stays on your device. The network is used only for optional GIF search.</p>
         </section>
 
@@ -57,7 +57,7 @@
         <section class="section policy-prose" aria-labelledby="stored-title">
           <h2 id="stored-title">What the app stores locally</h2>
           <p>Settings, clipboard history, snippets, personal words, themes, and custom backgrounds are stored locally in the app’s App Group, which the Swivel app and the keyboard extension share. Snippets are written only when you create them. Those files use complete file protection.</p>
-          <p>Clipboard history is on by default, but it works only with Allow Full Access, and iOS may ask for paste permission. When Swivel’s keyboard appears, it saves the item on the system clipboard if it changed since the last save. While the keyboard stays visible, it checks about every 0.75 seconds whether the clipboard has changed and reads it only when it has. When the keyboard is hidden, nothing is read. You can turn off automatic saving, or clipboard history entirely, in the app under Tools → Clipboard.</p>
+          <p>What Swivel saves from the clipboard, and when, is described under <a href="#clipboard-title">Clipboard history</a>.</p>
           <p>Nothing stored there is uploaded. GIF search, described below, sends only the search you choose to run.</p>
         </section>
 
@@ -67,7 +67,7 @@
           <p>Turning Full Access on enables:</p>
           <ul class="policy-list">
             <li>Haptic feedback, when the device supports it.</li>
-            <li>Reading the system pasteboard while clipboard history is enabled and the keyboard is visible, or after you explicitly ask by holding Clipboard with nothing selected or using a paste control. iOS may show its own paste prompt. Swivel cannot suppress that prompt. If iOS offers Settings → Apps → Swivel → Paste from Other Apps → Allow, allowing it reduces how often the prompt appears.</li>
+            <li>Reading the system clipboard for clipboard history, as described under <a href="#clipboard-title">Clipboard history</a>. iOS may show its own paste prompt. Swivel cannot suppress that prompt. If iOS offers Settings → Apps → Swivel → Paste from Other Apps → Allow, allowing it reduces how often the prompt appears.</li>
             <li>Writing shared clipboard clips, snippets, and keyboard setting changes from the keyboard back to the Swivel app. Without Full Access, those keyboard edits stay in the keyboard’s private storage. The app can still push settings to the keyboard.</li>
             <li>GIF search, when that feature is included in the app.</li>
           </ul>
@@ -75,10 +75,13 @@
         </section>
 
         <section class="section policy-prose" aria-labelledby="clipboard-title">
-          <h2 id="clipboard-title">Clipboard</h2>
+          <h2 id="clipboard-title">Clipboard history</h2>
+          <p>Clipboard history is on by default, but it works only with Allow Full Access, and iOS may ask for paste permission. Turn it off in the app (Tools → Clipboard).</p>
           <ul class="policy-list">
-            <li>Copying text you have selected does not read another app’s clipboard. Holding Clipboard with text selected copies that selection. Holding it with nothing selected reads the system pasteboard.</li>
-            <li>A saved clip can be at most 32 KB of text. You choose the maximum number of clips and how long they are kept. Larger text is refused.</li>
+            <li><strong>Automatic saving (on by default):</strong> when you open clipboard history, Swivel saves the latest copy (see below). <strong>Save text when keyboard opens</strong> is off until you confirm, in setup or Settings, that iOS Paste from Other Apps is set to Allow. With it on, when Swivel’s keyboard appears, it reads the clipboard at most once, and only if it holds text that changed since the last save (it checks the system change counter and content type first, which reads nothing). It saves that text. If you start typing before that read begins, it is skipped. Images are not read then; they are saved when you open clipboard history. While history stays open, Swivel checks about every 0.75 seconds whether the clipboard has changed and reads text or images only when it has. Swivel does not read the clipboard while you type, including while you type a history search, and nothing is read when the keyboard is hidden.</li>
+            <li><strong>If you tap Don’t Allow twice:</strong> Swivel stops asking iOS for paste access and stops automatic saving. A message in the keyboard’s inbox explains this; its Allow button (or <strong>Ask for paste permission</strong> in the app) turns it back on and tries one save right away. The Paste control and holding Clipboard still work while it is off.</li>
+            <li><strong>With automatic saving off:</strong> Swivel reads the clipboard only when you open history, hold the Clipboard button, or use the Paste control.</li>
+            <li>Saved items stay on this iPhone in Swivel’s protected storage. Text clips are limited to 128 KB each. You choose how long text is kept and how many clips are kept. Unpinned images are limited to 5 MB each, two at a time, and are deleted after 24 hours. Nothing syncs to the cloud.</li>
           </ul>
         </section>
 
